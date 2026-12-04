@@ -1,5 +1,10 @@
 // dictionary.js — WORD TRAPDOOR word list: loads game/data/words.txt (148k English words,
 // 3–8 letters), answers "is this a word?", values letters, and lists words by length for the solver.
+//
+// words.txt is front-coded (see tools/pack-words.mjs): after a '#' header line,
+// space-separated tokens of "<prefix-len digit><suffix>" rebuild each word from
+// the previous word's leading letters. A legacy one-word-per-line file (no '#'
+// header) still decodes as-is.
 
 const LETTER_VALUES = {
   A: 1, B: 3, C: 3, D: 2, E: 1, F: 4, G: 2, H: 4, I: 1, J: 8, K: 5, L: 1, M: 3,
@@ -71,6 +76,26 @@ const CORE_WORDS = (
 
 export const COMMON_WORDS = new Set(CORE_WORDS);
 
+/**
+ * Decode words.txt text into the word list. Front-coded files start with a
+ * '#' header; anything else is read as one word per line.
+ */
+export function decodeWordlist(text) {
+  const lines = text.split('\n');
+  if (!lines[0]?.startsWith('#')) {
+    return lines.map((w) => w.trim()).filter(Boolean);
+  }
+  const words = [];
+  let prev = '';
+  for (const token of lines.slice(1).join(' ').split(' ')) {
+    if (!token) continue;
+    const shared = token.charCodeAt(0) - 48; // leading digit '0'..'9'
+    prev = prev.slice(0, shared) + token.slice(1);
+    words.push(prev);
+  }
+  return words;
+}
+
 export class Dictionary {
   constructor() {
     this.words = new Set(CORE_WORDS);
@@ -94,8 +119,7 @@ export class Dictionary {
       if (!res.ok) throw new Error('words.txt ' + res.status);
       const text = await res.text();
       const set = new Set();
-      for (const line of text.split('\n')) {
-        const w = line.trim();
+      for (const w of decodeWordlist(text)) {
         if (w.length >= 3 && w.length <= 8) set.add(w);
       }
       if (set.size > 50000) {
