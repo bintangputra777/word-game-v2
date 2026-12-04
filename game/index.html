@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD TRAPDOOR — drop words, spring the trapdoor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div>
+    <div id="logo">WORD <span>TRAPDOOR</span></div>
+    <div id="tagline">Pick one letter from each column · drop the word · spring the trapdoor row for ×2, ×3, ×4…</div>
+  </div>
+  <div id="hud">
+    <div class="hud-box"><label>Score</label><strong id="hud-score">0</strong></div>
+    <div class="hud-box"><label>Moves</label><strong id="hud-moves">–</strong></div>
+    <div class="hud-box"><label>Chains</label><strong id="hud-chains">0</strong></div>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage-wrap">
+    <div id="stage"></div>
+    <div id="trapdoor-strip"></div>
+    <div id="banner"></div>
+    <div id="popups"></div>
+  </section>
+
+  <aside id="panel">
+    <div id="level-line"><span id="level-name">Level 1 · First Drop</span></div>
+    <div id="goal-box">
+      <div id="goal-text">Score 120 points</div>
+      <div id="goal-bar"><div id="goal-fill"></div></div>
+      <div id="goal-count">0 / 120</div>
+    </div>
+
+    <div id="preview-label">Your word</div>
+    <div id="preview"></div>
+    <div id="preview-note">Pick one letter from each of 3+ neighbouring columns.</div>
+
+    <button id="drop-btn" disabled>DROP THE WORD</button>
+    <div id="panel-row">
+      <button id="hint-btn">Hint (3)</button>
+      <button id="clear-btn">Clear</button>
+    </div>
+    <div id="coach"></div>
+
+    <div id="panel-foot">
+      <button id="howto-btn">How to play</button>
+      <button id="menu-btn">Levels</button>
+    </div>
+    <div id="dict-line">Dictionary loading…</div>
+  </aside>
+</main>
+
+<div id="howto" class="overlay hidden">
+  <div class="card">
+    <h2>How to play WORD TRAPDOOR</h2>
+    <p class="rule"><b>1 · Spell across the columns.</b> Pick exactly one letter from each of 3 or more neighbouring columns. The letters read left to right as your word.</p>
+    <p class="rule"><b>2 · Drop it.</b> Press DROP. Your tiles fall through the trapdoor, the letters above crash down, and fresh letters rain in.</p>
+    <p class="rule"><b>3 · Spring the trapdoor row.</b> If the bottom row now spells a word by itself, it clears automatically for <b>double</b> points — and every further link in the chain multiplies again: ×2, ×3, ×4…</p>
+    <p class="rule"><b>Plan the fall.</b> Which tiles you drop decides what lands on the trapdoor row. Set up chains on purpose: drop the letters that leave a word behind.</p>
+    <p class="rule"><b>Controls:</b> click tiles to pick them · arrow keys move the cursor · Space picks · Enter drops · Backspace clears.</p>
+    <p class="rule"><b>Scoring:</b> letter values × word length. Chain words multiply by their link in the chain. Finish the goal before your moves run out; unused moves add bonus points.</p>
+    <button id="howto-close">Got it — play!</button>
+  </div>
+</div>
+
+<div id="menu" class="overlay hidden">
+  <div class="card wide">
+    <h2>Choose your stage</h2>
+    <p class="tagline">Drop words. Spring the trapdoor. Ride the chain.</p>
+    <div id="level-grid"></div>
+    <div id="menu-row">
+      <button id="daily-btn">Daily Trapdoor</button>
+      <button id="endless-btn">Endless</button>
+    </div>
+    <button id="menu-close">Back to game</button>
+  </div>
+</div>
+
+<div id="end" class="overlay hidden">
+  <div class="card">
+    <h2 id="end-title">Level complete!</h2>
+    <div id="end-stars">★★★</div>
+    <div id="end-stats"></div>
+    <div id="end-row">
+      <button id="end-retry">Play again</button>
+      <button id="end-next">Next level</button>
+      <button id="end-menu">Levels</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
